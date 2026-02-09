@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Application Form</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+
+</head>
+
+<body>
+
+<h2>Job Application Form</h2>
+
+<form id="jobForm" onsubmit="return validateForm()">
+
+    <div class="section">
+        <h3>Personal Details</h3>
+        <input type="text" id="name" placeholder="Full Name" onfocus="showTip('nameTip')">
+        <span class="tooltip" id="nameTip">Name is required</span>
+
+        <input type="email" id="email" placeholder="Email" onfocus="showTip('emailTip')">
+        <span class="tooltip" id="emailTip">Valid email required</span>
+    </div>
+
+ 
+    <div class="section">
+        <h3>Education</h3>
+        <div id="educationContainer"></div>
+        <button type="button" onclick="addEducation()">Add Education</button>
+    </div>
+
+
+    <div class="section">
+        <h3>Work Experience</h3>
+        <div id="experienceContainer"></div>
+        <button type="button" onclick="addExperience()">Add Experience</button>
+    </div>
+
+    <div class="section">
+        <h3>Resume Upload</h3>
+        <input type="file" id="resume" onfocus="showTip('fileTip')">
+        <span class="tooltip" id="fileTip">Upload PDF/DOCX (Max 2MB)</span>
+    </div>
+
+   
+    <div class="section">
+        <h3>Cover Letter</h3>
+        <textarea id="cover" maxlength="200" oninput="countChars()"></textarea>
+        <div class="counter" id="charCount">0 / 200</div>
+    </div>
+
+    <button type="submit">Submit Application</button>
+
+</form>
+
+</body>
+</html>
